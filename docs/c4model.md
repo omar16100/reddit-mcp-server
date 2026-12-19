@@ -48,4 +48,4 @@ flowchart TD
 | System | Status | Notes |
 |---|---|---|
 | Reddit OAuth API | integrated, live-verified | `REDDIT_CLIENT_ID/SECRET` (read-only app creds), `REDDIT_USER_AGENT`. |
-| Claude Code | registered (user scope) | `claude mcp add -s user reddit -- target/release/reddit-mcp-server`; tools pre-allowed as `mcp__reddit__*`. |
+| Claude Code | registered (user scope) | `claude mcp add -s user reddit -- "$HOME/.cargo/bin/reddit-mcp-server"` (installed with `cargo install --path . --locked`, not the `target/release/` build, since 20 Dec 2026); tools pre-allowed as `mcp__reddit__*`. |

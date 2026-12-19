@@ -27,6 +27,12 @@ Plan: [docs/27092026_rmcp2_security_deps_plan.md](docs/27092026_rmcp2_security_d
 - MCP requires tool `outputSchema` root type = object. `Json<Vec<_>>` (array root) panics at startup → wrapped lists in `PostList { count, posts }` and about in `AboutResult { subreddit }`.
 
 ## Next / optional
-- [ ] Rebuild the release binary after any source change (Claude Code launches the compiled binary, not `cargo run`): `cargo build --release`.
+- [ ] Rebuild the release binary after any source change (Claude Code launches the compiled binary, not `cargo run`): `cargo build --release`. (Superseded on 20 Dec 2026: run `cargo install --path . --locked`.)
 - [ ] Possible tools: reddit_user_about / reddit_post (by id). Posting tools are intentionally OUT (read-only app creds).
 - [ ] Consider committing (git repo initialized by `cargo init`); not committed yet.
+
+## 2026-12-20: install path out of target/ (ENOENT fix)
+- [x] Cause: the MCP config pointed at `target/release/reddit-mcp-server`. A clean of `target/` deletes that binary, and the client then fails with `ENOENT`.
+- [x] Docs: install with `cargo install --path . --locked` to `$HOME/.cargo/bin/reddit-mcp-server`. Plan: `docs/20122026_install_to_cargo_bin_plan.md`.
+- [x] Installed the binary and registered the new path at user scope.
+- [x] Verified: `claude mcp list` shows `✔ Connected`; the `live` and `call` tests pass.
