@@ -23,12 +23,19 @@ stay friendly to an LLM's context window.
   app works) to get a `client_id` and `client_secret`. Read-only app-only access needs only
   those two values, no Reddit username or password.
 
-## Build
+## Install
 
 ```sh
-cargo build --release
-# binary: target/release/reddit-mcp-server
+cargo install --path . --locked
+# binary: ~/.cargo/bin/reddit-mcp-server
 ```
+
+Point the MCP client at the installed binary. Do not point it at `target/release/`.
+A `cargo clean` deletes `target/`, and the client then fails with `ENOENT`.
+After a source change, run `cargo install --path . --locked` again.
+If you set `CARGO_INSTALL_ROOT`, the binary is in `$CARGO_INSTALL_ROOT/bin`. If you set only `CARGO_HOME`, it is in `$CARGO_HOME/bin`.
+`~/.cargo/bin` does not need to be on `PATH`, because the MCP config uses the full path.
+`cargo test` still builds in `target/`. The tests do not use the installed binary.
 
 ## Use with Claude Code
 
@@ -37,7 +44,7 @@ claude mcp add -s user reddit \
   -e REDDIT_CLIENT_ID=your_client_id \
   -e REDDIT_CLIENT_SECRET=your_client_secret \
   -e "REDDIT_USER_AGENT=script:reddit-mcp:1.0 (by /u/your_username)" \
-  -- /absolute/path/to/reddit-mcp-server/target/release/reddit-mcp-server
+  -- "$HOME/.cargo/bin/reddit-mcp-server"
 
 claude mcp list   # should show: reddit - Connected
 ```
